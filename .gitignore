@@ -1,0 +1,69 @@
+# C# / .NET
+bin/
+obj/
+.vs/
+packages/
+TestResults/
+*.user
+*.suo
+*.nupkg
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node.js
+node_modules/
+dist/
+coverage/
+.next/
+.npm/
+*.tsbuildinfo
+
+# Android Studio / Gradle
+.gradle/
+.idea/
+.cxx/
+local.properties
+*.iml
+*.apk
+*.aab
+
+# Local settings, logs, and caches
+.env
+.env.*
+!.env.example
+*.log
+*.cache
+.DS_Store
+Thumbs.db
+
+# Compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.class
+*.o
+*.a
+
+# Passwords, API keys, and private-key certificates
+*secrets*.json
+*credentials*.json
+*password*.txt
+*api-key*.txt
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
