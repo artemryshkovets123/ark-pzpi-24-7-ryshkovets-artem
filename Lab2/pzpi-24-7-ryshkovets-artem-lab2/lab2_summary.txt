@@ -1,0 +1,92 @@
+Лабораторна робота №2 — RoboStand
+Студент: Ришковець Артем Андрійович, ПЗПІ-24-7
+Основа вимог: Lab1/ark-pzpi-24-7-ryshkovets-artem-lab1.txt (Vision & Scope)
+
+Архітектура
+RoboStand.Api: ASP.NET Core Web API, мінімальні REST маршрути, DTO, JWT, Swagger UI.
+RoboStand.Core: доменні сутності, ролі, IClock, правила UTC-бронювання.
+RoboStand.Infrastructure: EF Core DbContext, відображення зв’язків і обмежень,
+міграція InitialCreate та початкові демодані.
+RoboStand.Tests: xUnit та WebApplicationFactory з окремою БД robostand_test.
+PostgreSQL 17 працює у Docker Compose з томом robostand_pgdata.
+
+Таблиці (типи й точні обмеження — docs/database_schema.sql)
+Roles: Name (PK).
+Users: Id (PK), Email (unique), PasswordHash, RoleName (FK -> Roles), CreatedAtUtc.
+Stands: Id (PK), Name, IsActive.
+Reservations: Id (PK), UserId (FK -> Users), StandId (FK -> Stands),
+StartUtc, EndUtc, Status, CreatedAtUtc. CHECK тривалості 1–60 хв; CHECK статусу;
+GiST exclusion constraint за StandId і UTC-інтервалом [start,end) для Active.
+Exercises: Id (PK), Name, IsAllowed.
+ExerciseVersions: Id (PK), ExerciseId (FK -> Exercises), Version,
+ParameterSchemaJson; унікальна пара ExerciseId + Version.
+ExerciseRuns: Id (PK), ReservationId (FK -> Reservations),
+ExerciseVersionId (FK -> ExerciseVersions), Status, ParametersJson,
+ResultJson, CreatedAtUtc, EndedAtUtc.
+LocalConfirmations: Id (PK), ExerciseRunId (FK -> ExerciseRuns),
+OperatorUserId (FK -> Users), ConfirmedAtUtc, ExpiresAtUtc, UsedAtUtc;
+CHECK ExpiresAtUtc > ConfirmedAtUtc.
+IoTDevices: Id (PK), StandId (FK -> Stands), Name, KeyHash, IsActive, CreatedAtUtc.
+TelemetryEvents: Id (PK), ExerciseRunId (FK -> ExerciseRuns), StandId
+(FK -> Stands), IoTDeviceId (nullable FK -> IoTDevices), SequenceNumber,
+CapturedAtUtc, Metric, Value, Unit; унікальна пара ExerciseRunId + SequenceNumber.
+AuditEvents: Id (PK), UserId (nullable FK -> Users), Action, EntityType,
+EntityId, AtUtc, DetailsJson.
+QuotaSettings: UserId (PK/FK -> Users), DailyMinutes; CHECK > 0.
+__EFMigrationsHistory: службова таблиця EF Core для версій міграцій.
+
+Реалізовані маршрути
+GET /health, /health/db
+POST /api/auth/register, /api/auth/login
+GET /api/users/me
+GET /api/stands, /api/stands/{standId}/schedule
+POST /api/reservations
+GET /api/reservations, /api/reservations/{id}
+DELETE /api/reservations/{id}
+GET /api/exercises
+GET /api/runs, /api/runs/{id}, /api/runs/{id}/telemetry
+GET /api/admin/audit
+GET /api/iot/stands/{standId}/status
+GET /swagger, /swagger/v1/swagger.json
+
+Основні рішення
+JWT із коротким строком дії; паролі хешуються PasswordHasher (ASP.NET Core
+Identity). Реєстрація завжди надає Developer. Власник перевіряється в запитах
+до бронювань, запусків і телеметрії; чужий ресурс повертає 404.
+IoT-пристрій має окремий ідентифікатор і SHA-256 хеш ключа та може читати
+лише стан призначеного стенда. Ключі та паролі зберігаються локально в .env,
+який ігнорується Git. API і PostgreSQL відкриті лише на localhost.
+PostgreSQL exclusion constraint атомарно відхиляє перетини навіть за
+одночасних запитів. Скасоване бронювання не блокує інтервал.
+Часові поля мають тип timestamptz; API вимагає UTC для бронювань.
+
+Відповідність Vision & Scope
+Таблиця відповідності MF-01–MF-10 наведена в docs/requirements_matrix.md.
+MF-01: частково — реєстрація, JWT, три ролі, власні дані; керування ролями пізніше.
+MF-02: частково — стенди, розклад, бронювання, скасування, межі й конфлікти;
+       добова квота зберігається, але ще не застосовується.
+MF-03: частково — читання дозволених вправ і версій; запуск не відкрито.
+MF-04: не реалізовано — фізичний IoT-клієнт, локальний допуск і виконання.
+       Є лише окрема ідентифікація пристрою та читання стану його стенда.
+MF-05: частково — схема та читання телеметрії; приймання подій ще немає.
+MF-06: не реалізовано — статистика й експорт.
+MF-07: частково — журнал аудиту, ролі й схема квот; адмінфункції пізніше.
+MF-08: не реалізовано — LLM-пояснення.
+MF-09: не реалізовано — веб-кабінет; серверний API підготовлено.
+MF-10: не реалізовано — Android-клієнт і локальна ручна пауза.
+
+Відомі обмеження
+Немає ендпоінтів запуску фізичного обладнання, локального підтвердження
+або приймання IoT-телеметрії. Немає створення адміністратора через публічне API.
+Swagger UI інтерактивний для публічних маршрутів; захищені маршрути
+потребують JWT у HTTP-заголовку. HTTPS потрібен перед мережевим розгортанням.
+Модульні та інтеграційні тести не замінюють перевірку реального стенда.
+
+Версії та результати
+.NET SDK 10.0.405, runtime 10.0.16, EF Core 10.0.16,
+Npgsql EF Core provider 10.0.0, PostgreSQL 17.12, Docker Desktop 4.102.0,
+Swashbuckle 10.3.1, xUnit 2.9.3.
+Release-збірка: 0 помилок, 0 попереджень. dotnet test: 12/12 пройдено
+у двох послідовних прогонах. Зовнішній HTTP-клієнт: 12/12 перевірок пройдено.
+dotnet format --verify-no-changes: код 0. Health серверу й БД: HTTP 200.
+Фактична OpenAPI 3.0.4 збережена у openapi.json. Деталі — test_results.txt.
