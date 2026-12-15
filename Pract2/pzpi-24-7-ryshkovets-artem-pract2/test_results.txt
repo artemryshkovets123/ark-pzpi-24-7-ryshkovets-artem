@@ -1,0 +1,53 @@
+Практичне заняття №2 — фактичні результати перевірки
+Дата: 16.12.2026
+SDK: 9.0.203
+
+Release-збірка
+Команда: dotnet build RoboStand.Pract2.csproj -c Release --no-restore
+Код завершення: 0
+  RoboStand.Pract2 -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Pract2\pzpi-24-7-ryshkovets-artem-pract2\bin\Release\net9.0\RoboStand.Pract2.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:00.42
+
+Перевірка оформлення
+Команда: dotnet format RoboStand.Pract2.csproj --verify-no-changes --no-restore --verbosity minimal
+Код завершення: 0
+Вивід: (відсутній)
+
+Перевірка поведінки до та після рефакторингу
+Команда: dotnet bin/Release/net9.0/RoboStand.Pract2.dll
+Код завершення: 0
+Кількість сценаріїв PASS: 28
+Extract Method | звичайне 30 | до: Бронювання на 30 хв підтверджено. | після: Бронювання на 30 хв підтверджено. | очікується: Бронювання на 30 хв підтверджено. | PASS
+Extract Method | нижня межа 1 | до: Бронювання на 1 хв підтверджено. | після: Бронювання на 1 хв підтверджено. | очікується: Бронювання на 1 хв підтверджено. | PASS
+Extract Method | верхня межа 60 | до: Бронювання на 60 хв підтверджено. | після: Бронювання на 60 хв підтверджено. | очікується: Бронювання на 60 хв підтверджено. | PASS
+Extract Method | нуль | до: Некоректна тривалість. | після: Некоректна тривалість. | очікується: Некоректна тривалість. | PASS
+Extract Method | понад межу 61 | до: Некоректна тривалість. | після: Некоректна тривалість. | очікується: Некоректна тривалість. | PASS
+Extract Method | від’ємне -5 | до: Некоректна тривалість. | після: Некоректна тривалість. | очікується: Некоректна тривалість. | PASS
+Extract Method | нечислове abc | до: Некоректна тривалість. | після: Некоректна тривалість. | очікується: Некоректна тривалість. | PASS
+Extract Method | відсутній ввід | до: Некоректна тривалість. | після: Некоректна тривалість. | очікується: Некоректна тривалість. | PASS
+Extract Method | зайнятий стенд | до: Стенд зайнятий. | після: Стенд зайнятий. | очікується: Стенд зайнятий. | PASS
+Introduce Explaining Variable | звичайне 30 | до: True | після: True | очікується: True | PASS
+Introduce Explaining Variable | нижня межа 1 | до: True | після: True | очікується: True | PASS
+Introduce Explaining Variable | верхня межа 60 | до: True | після: True | очікується: True | PASS
+Introduce Explaining Variable | нуль | до: False | після: False | очікується: False | PASS
+Introduce Explaining Variable | понад межу 61 | до: False | після: False | очікується: False | PASS
+Introduce Explaining Variable | від’ємне -5 | до: False | після: False | очікується: False | PASS
+Introduce Explaining Variable | зайнятий стенд | до: False | після: False | очікується: False | PASS
+Introduce Explaining Variable | техобслуговування | до: False | після: False | очікується: False | PASS
+Introduce Explaining Variable | зайнятий і на техобслуговуванні | до: False | після: False | очікується: False | PASS
+Introduce Parameter Object | звичайне 30 | до: Стенд RoboStand A заброньовано на 30 хв. | після: Стенд RoboStand A заброньовано на 30 хв. | очікується: Стенд RoboStand A заброньовано на 30 хв. | PASS
+Introduce Parameter Object | нижня межа 1 | до: Стенд RoboStand A заброньовано на 1 хв. | після: Стенд RoboStand A заброньовано на 1 хв. | очікується: Стенд RoboStand A заброньовано на 1 хв. | PASS
+Introduce Parameter Object | верхня межа 60 | до: Стенд RoboStand A заброньовано на 60 хв. | після: Стенд RoboStand A заброньовано на 60 хв. | очікується: Стенд RoboStand A заброньовано на 60 хв. | PASS
+Introduce Parameter Object | нуль | до: Некоректна тривалість. | після: Некоректна тривалість. | очікується: Некоректна тривалість. | PASS
+Introduce Parameter Object | понад межу 61 | до: Некоректна тривалість. | після: Некоректна тривалість. | очікується: Некоректна тривалість. | PASS
+Introduce Parameter Object | від’ємне -5 | до: Некоректна тривалість. | після: Некоректна тривалість. | очікується: Некоректна тривалість. | PASS
+Introduce Parameter Object | зайнятий стенд | до: Стенд зайнятий. | після: Стенд зайнятий. | очікується: Стенд зайнятий. | PASS
+Introduce Parameter Object | немає доступу | до: Немає доступу до стенда. | після: Немає доступу до стенда. | очікується: Немає доступу до стенда. | PASS
+Introduce Parameter Object | порожня назва | до: Некоректна назва стенда. | після: Некоректна назва стенда. | очікується: Некоректна назва стенда. | PASS
+Introduce Parameter Object | відсутня назва | до: Некоректна назва стенда. | після: Некоректна назва стенда. | очікується: Некоректна назва стенда. | PASS
+Підсумок: усі перевірки пройдено.

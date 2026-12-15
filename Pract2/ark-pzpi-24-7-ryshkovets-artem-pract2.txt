@@ -1,0 +1,350 @@
+Харківський національний університет радіоелектроніки
+
+Факультет комп’ютерних наук
+
+Катедра програмної інженерії
+
+ЗВІТ
+
+до практичного завдання № 2
+
+з дисципліни «Аналіз та рефакторинг коду»
+
+на тему: «Методи рефакторингу програмного коду»
+
+Виконав
+ст. гр. ПЗПІ-24-7
+Ришковець Артем Андрійович
+
+Перевірив
+ст. викладач катедри ПІ
+Сокорчук Ігор Петрович
+
+Харків 2026
+
+
+
+1 ІСТОРІЯ ЗМІН
+
+№	Дата	Версія	Опис змін
+
+1	16.12.2026	1.0	Підготовлено звіт, презентацію та навчальні приклади; внесено результати тестування.
+
+
+
+
+
+2 ЗАВДАННЯ
+
+Підготувати доповідь українською мовою про три методи рефакторингу програмного коду за каталогом Мартіна Фаулера: Extract Method, Introduce Explaining Variable та Introduce Parameter Object. Для кожного методу навести код до та після перетворення, пояснити проблему, переваги й перевірити збереження поведінки. Оформити презентацію з 12 слайдів та звіт.
+
+Мета роботи — навчитися покращувати внутрішню структуру програмного коду без зміни його спостережуваної поведінки та перевіряти результати рефакторингу за допомогою тестів.
+
+Приклади реалізовано мовою C# на платформі .NET 9 у предметній області RoboStand. Код ПЗ №1 використано як основу навчальних адаптацій за допомогою Codex. Це демонстраційні методи, а не реалізація повної системи бронювання. Слайди наведено в додатку А, вихідний код — у додатку Б.
+
+
+
+3 ОПИС ВИКОНАНОЇ РОБОТИ
+
+3.1 Extract Method
+
+Метод Extract Method (у сучасному каталозі — Extract Function) полягає у виділенні логічно цілісного фрагмента в окремий метод із назвою, що пояснює його призначення [1, 2]. У прикладі з ExtractMethod.cs перевірка тривалості ґрунтується на SessionRules.TryReadDuration та Program.RunBooking з ПЗ №1. Для демонстрації ці дії об’єднано в навчальний Before.
+
+Початковий варіант перевіряє перетворення рядка на ціле число, межі 1–60 хвилин і доступність стенда в одному методі. Після рефакторингу метод After викликає TryGetValidDuration, що повертає результат перевірки та передає значення через out. Порядок перевірок і повідомлення не змінено. Такий поділ спрощує читання основної операції. Код наведено в Б.1.
+
+3.2 Introduce Explaining Variable
+
+Метод Introduce Explaining Variable (Extract Variable) надає зрозумілі назви проміжним частинам складного виразу [1, 3]. Основою прикладу є SessionRules.IsValidDuration і відбір доступних стендів з ПЗ №1; перевірку техобслуговування додано для навчальної демонстрації.
+
+У Before чотири умови об’єднані оператором &&. У After введено змінні hasValidDuration та canUseStand, після чого результати поєднано. Операнди не мають побічних ефектів, тому обчислення обох змінних не змінює результату. Код наведено в Б.2.
+
+
+
+3.3 Introduce Parameter Object
+
+Метод Introduce Parameter Object об’єднує пов’язані параметри в один об’єкт [1, 4]. У прикладі дані бронювання з ПЗ №1 доповнено параметром права доступу для демонстрації довшої сигнатури. Метод Before отримує назву стенда, тривалість, доступність та право доступу окремо.
+
+Після рефакторингу ці значення передаються через об’єкт BookingRequest, реалізований як sealed record з позиційними властивостями. Метод After приймає один параметр і виконує ті самі перевірки в тому самому порядку. Виклик стає коротшим після створення об’єкта. Код наведено в Б.3.
+
+3.4 Перевірка результатів
+
+Program.cs викликає обидва варіанти з однаковими даними. Метод Check<T> порівнює результати між собою та з очікуваним значенням. Код завершення 0 означає успішне проходження всіх сценаріїв, 1 — наявність розбіжностей.
+
+Таблиця 3.1 — Результати функціональних перевірок
+
+Метод	Сценарії	PASS
+
+Extract Method	9	9
+
+Introduce Explaining Variable	9	9
+
+Introduce Parameter Object	10	10
+
+Усього	28	28
+
+
+
+За журналом test_results.txt від 16.12.2026 збірку Release виконано з 0 помилок і 0 попереджень; dotnet format --verify-no-changes і запуск програми завершилися з кодом 0. Перевірено межі 1 і 60 хв, некоректні значення та додаткові стани стенда. Результати підтверджують еквівалентність у перевірених сценаріях, а не формальну еквівалентність усіх можливих входів.
+
+
+
+4 ВИСНОВКИ
+
+Розглянуто й застосовано три методи рефакторингу: Extract Method, Introduce Explaining Variable та Introduce Parameter Object. Виділення окремого методу спрощує розуміння основної операції, пояснювальні змінні роблять умови виразнішими, а об’єкт параметрів групує пов’язані дані.
+
+За результатами локальної перевірки всі 28 сценаріїв пройдено успішно; результати Before і After збіглися з очікуваними значеннями. Збірка та перевірка форматування також успішні. Отже, для розглянутих навчальних прикладів покращено структуру коду без зміни перевіреної поведінки.
+
+5 ВИКОРИСТАНІ ДЖЕРЕЛА
+
+1. Fowler M. Refactoring: Improving the Design of Existing Code. Addison-Wesley, 1999. ISBN 978-0-201-48567-7.
+
+2. Fowler M. Extract Function (Extract Method). Refactoring Catalog. URL: https://refactoring.com/catalog/extractFunction.html (дата звернення: 16.12.2026).
+
+3. Fowler M. Extract Variable (Introduce Explaining Variable). Refactoring Catalog. URL: https://refactoring.com/catalog/extractVariable.html (дата звернення: 16.12.2026).
+
+4. Fowler M. Introduce Parameter Object. Refactoring Catalog. URL: https://refactoring.com/catalog/introduceParameterObject.html (дата звернення: 16.12.2026).
+
+
+
+ДОДАТОК А
+
+Слайди презентації
+
+Рисунок А.1 — Тема доповіді
+
+Рисунок А.2 — Призначення рефакторингу
+
+
+
+ДОДАТОК А (продовження)
+
+Рисунок А.3 — Метод Extract Method
+
+Рисунок А.4 — Extract Method: до
+
+
+
+ДОДАТОК А (продовження)
+
+Рисунок А.5 — Extract Method: після
+
+Рисунок А.6 — Introduce Explaining Variable: до
+
+
+
+ДОДАТОК А (продовження)
+
+Рисунок А.7 — Introduce Explaining Variable: після
+
+Рисунок А.8 — Introduce Parameter Object: до
+
+
+
+ДОДАТОК А (продовження)
+
+Рисунок А.9 — Introduce Parameter Object: після
+
+Рисунок А.10 — Результати тестування
+
+
+
+ДОДАТОК А (продовження)
+
+Рисунок А.11 — Висновки
+
+Рисунок А.12 — Використані джерела
+
+
+
+ДОДАТОК Б
+
+Програмний код
+
+Б.1 Extract Method — код до та після
+
+https://github.com/artemryshkovets123/ark-pzpi-24-7-ryshkovets-artem/blob/main/Pract2/pzpi-24-7-ryshkovets-artem-pract2/ExtractMethod.cs
+
+  1  using System;
+  2  
+  3  namespace RoboStand.Pract2;
+  4  
+  5  public static class ExtractMethod
+  6  {
+  7      private const int MaxSessionMinutes = 60;
+  8  
+  9      public static string Before(string? input, bool isAvailable)
+ 10      {
+ 11          if (!int.TryParse(input, out int minutes) || minutes <= 0 || minutes > MaxSessionMinutes)
+ 12          {
+ 13              return "Некоректна тривалість.";
+ 14          }
+ 15  
+ 16          if (!isAvailable)
+ 17          {
+ 18              return "Стенд зайнятий.";
+ 19          }
+ 20  
+ 21          return $"Бронювання на {minutes} хв підтверджено.";
+ 22      }
+ 23  
+ 24      public static string After(string? input, bool isAvailable)
+ 25      {
+ 26          if (!TryGetValidDuration(input, out int minutes))
+ 27          {
+ 28              return "Некоректна тривалість.";
+ 29          }
+ 30  
+ 31          if (!isAvailable)
+ 32          {
+ 33              return "Стенд зайнятий.";
+ 34          }
+ 35  
+ 36          return $"Бронювання на {minutes} хв підтверджено.";
+ 37      }
+ 38  
+ 39      private static bool TryGetValidDuration(string? input, out int minutes)
+ 40      {
+ 41          return int.TryParse(input, out minutes)
+ 42              && minutes > 0
+ 43              && minutes <= MaxSessionMinutes;
+ 44      }
+ 45  }
+
+
+
+ДОДАТОК Б (продовження)
+
+Б.2 Introduce Explaining Variable — код до та після
+
+https://github.com/artemryshkovets123/ark-pzpi-24-7-ryshkovets-artem/blob/main/Pract2/pzpi-24-7-ryshkovets-artem-pract2/IntroduceExplainingVariable.cs
+
+  1  namespace RoboStand.Pract2;
+  2  
+  3  public static class IntroduceExplainingVariable
+  4  {
+  5      private const int MaxSessionMinutes = 60;
+  6  
+  7      public static bool Before(int minutes, bool isAvailable, bool isUnderMaintenance)
+  8      {
+  9          return minutes > 0
+ 10              && minutes <= MaxSessionMinutes
+ 11              && isAvailable
+ 12              && !isUnderMaintenance;
+ 13      }
+ 14  
+ 15      public static bool After(int minutes, bool isAvailable, bool isUnderMaintenance)
+ 16      {
+ 17          bool hasValidDuration = minutes > 0 && minutes <= MaxSessionMinutes;
+ 18          bool canUseStand = isAvailable && !isUnderMaintenance;
+ 19  
+ 20          return hasValidDuration && canUseStand;
+ 21      }
+ 22  }
+
+Фрагмент перевірки еквівалентності (Program.cs)
+
+https://github.com/artemryshkovets123/ark-pzpi-24-7-ryshkovets-artem/blob/main/Pract2/pzpi-24-7-ryshkovets-artem-pract2/Program.cs
+
+105      private static int Check<T>(string technique, string scenario, T before, T after, T expected)
+106      {
+107          bool passed = EqualityComparer<T>.Default.Equals(before, after)
+108              && EqualityComparer<T>.Default.Equals(after, expected);
+109  
+110          Console.WriteLine($"{technique} | {scenario} | до: {before} | після: {after} | "
+111              + $"очікується: {expected} | {(passed ? "PASS" : "FAIL")}");
+112  
+113          return passed ? 0 : 1;
+114      }
+
+
+
+ДОДАТОК Б (продовження)
+
+Б.3 Introduce Parameter Object — початковий варіант
+
+https://github.com/artemryshkovets123/ark-pzpi-24-7-ryshkovets-artem/blob/main/Pract2/pzpi-24-7-ryshkovets-artem-pract2/IntroduceParameterObject.cs
+
+  1  namespace RoboStand.Pract2;
+  2  
+  3  public sealed record BookingRequest(
+  4      string? StandName,
+  5      int Minutes,
+  6      bool IsAvailable,
+  7      bool HasAccess);
+  8  
+  9  public static class IntroduceParameterObject
+ 10  {
+ 11      private const int MaxSessionMinutes = 60;
+ 12  
+ 13      public static string Before(string? standName, int minutes, bool isAvailable, bool hasAccess)
+ 14      {
+ 15          if (string.IsNullOrWhiteSpace(standName))
+ 16          {
+ 17              return "Некоректна назва стенда.";
+ 18          }
+ 19  
+ 20          if (minutes <= 0 || minutes > MaxSessionMinutes)
+ 21          {
+ 22              return "Некоректна тривалість.";
+ 23          }
+ 24  
+ 25          if (!isAvailable)
+ 26          {
+ 27              return "Стенд зайнятий.";
+ 28          }
+ 29  
+ 30          if (!hasAccess)
+ 31          {
+ 32              return "Немає доступу до стенда.";
+ 33          }
+ 34  
+ 35          return $"Стенд {standName} заброньовано на {minutes} хв.";
+ 36      }
+
+
+
+ДОДАТОК Б (продовження)
+
+Б.3 Introduce Parameter Object — покращений варіант
+
+https://github.com/artemryshkovets123/ark-pzpi-24-7-ryshkovets-artem/blob/main/Pract2/pzpi-24-7-ryshkovets-artem-pract2/IntroduceParameterObject.cs
+
+ 38      public static string After(BookingRequest request)
+ 39      {
+ 40          if (string.IsNullOrWhiteSpace(request.StandName))
+ 41          {
+ 42              return "Некоректна назва стенда.";
+ 43          }
+ 44  
+ 45          if (request.Minutes <= 0 || request.Minutes > MaxSessionMinutes)
+ 46          {
+ 47              return "Некоректна тривалість.";
+ 48          }
+ 49  
+ 50          if (!request.IsAvailable)
+ 51          {
+ 52              return "Стенд зайнятий.";
+ 53          }
+ 54  
+ 55          if (!request.HasAccess)
+ 56          {
+ 57              return "Немає доступу до стенда.";
+ 58          }
+ 59  
+ 60          return $"Стенд {request.StandName} заброньовано на {request.Minutes} хв.";
+ 61      }
+ 62  }
+
+Фрагмент виклику обох варіантів (Program.cs)
+
+ 95      private static int CheckParameter(string scenario, string? standName, int minutes,
+ 96          bool isAvailable, bool hasAccess, string expected)
+ 97      {
+ 98          var request = new BookingRequest(standName, minutes, isAvailable, hasAccess);
+ 99  
+100          return Check("Introduce Parameter Object", scenario,
+101              IntroduceParameterObject.Before(standName, minutes, isAvailable, hasAccess),
+102              IntroduceParameterObject.After(request), expected);
+103      }
+
+Посилання на файли наведено відповідно до запланованої структури гілки main; вони стануть доступними після публікації Pract2.
