@@ -1,0 +1,110 @@
+﻿Lab4 verification: 2026-12-16T02:28:07.5012375+02:00
+
+=== Python unit tests ===
+test_complete (test_client.ClientTests.test_complete) ... ok
+test_confirmation_required (test_client.ClientTests.test_confirmation_required) ... ok
+test_expired_task (test_client.ClientTests.test_expired_task) ... ok
+test_http_remote_rejected (test_client.ClientTests.test_http_remote_rejected) ... ok
+test_limit_switch (test_client.ClientTests.test_limit_switch) ... ok
+test_lost_response_retries_same_ids (test_client.ClientTests.test_lost_response_retries_same_ids) ... ok
+test_revoked_permission (test_client.ClientTests.test_revoked_permission) ... ok
+test_unknown_version (test_client.ClientTests.test_unknown_version) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+System.Management.Automation.RemoteException
+OK
+
+=== SDK ===
+9.0.203 [C:\Program Files\dotnet\sdk]
+10.0.405 [C:\Program Files\dotnet\sdk]
+
+=== Docker compose ===
+ Network robostand-lab4_default Creating 
+ Volume robostand_lab4_pgdata Creating 
+ Volume robostand_lab4_pgdata Created 
+ Network robostand-lab4_default Created 
+ Container robostand-lab4-postgres-1 Creating 
+ Container robostand-lab4-postgres-1 Created 
+ Container robostand-lab4-postgres-1 Starting 
+ Container robostand-lab4-postgres-1 Started 
+ Container robostand-lab4-postgres-1 Waiting 
+ Container robostand-lab4-postgres-1 Healthy 
+
+=== Create isolated test database ===
+CREATE DATABASE
+
+=== Restore ===
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab4\pzpi-24-7-ryshkovets-artem-lab4\RoboStand.Core\RoboStand.Core.csproj (╨╖╨░ 70┬а╨╝╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab4\pzpi-24-7-ryshkovets-artem-lab4\RoboStand.Api\RoboStand.Api.csproj (╨╖╨░ 210┬а╨╝╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab4\pzpi-24-7-ryshkovets-artem-lab4\RoboStand.Tests\RoboStand.Tests.csproj (╨╖╨░ 220┬а╨╝╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab4\pzpi-24-7-ryshkovets-artem-lab4\RoboStand.Infrastructure\RoboStand.Infrastructure.csproj (╨╖╨░ 227┬а╨╝╤Б).
+
+=== Format ===
+
+=== Release build ===
+  RoboStand.Core -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab4\pzpi-24-7-ryshkovets-artem-lab4\RoboStand.Core\bin\Release\net10.0\RoboStand.Core.dll
+  RoboStand.Infrastructure -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab4\pzpi-24-7-ryshkovets-artem-lab4\RoboStand.Infrastructure\bin\Release\net10.0\RoboStand.Infrastructure.dll
+  RoboStand.Api -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab4\pzpi-24-7-ryshkovets-artem-lab4\RoboStand.Api\bin\Release\net10.0\RoboStand.Api.dll
+  RoboStand.Tests -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab4\pzpi-24-7-ryshkovets-artem-lab4\RoboStand.Tests\bin\Release\net10.0\RoboStand.Tests.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:04.72
+
+=== Tests ===
+╨в╨╡╤Б╤В╨╛╨▓╤Л╨╣ ╨╖╨░╨┐╤Г╤Б╨║ ╨┤╨╗╤П C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab4\pzpi-24-7-ryshkovets-artem-lab4\RoboStand.Tests\bin\Release\net10.0\RoboStand.Tests.dll (.NETCoreApp,Version=v10.0)
+╨Ю╨▒╤Й╨╡╨╡ ╨║╨╛╨╗╨╕╤З╨╡╤Б╤В╨▓╨╛ ╤В╨╡╤Б╤В╨╛╨▓╤Л╤Е ╤Д╨░╨╣╨╗╨╛╨▓ (1), ╤Б╨╛╨╛╤В╨▓╨╡╤В╤Б╤В╨▓╤Г╤О╤Й╨╕╤Е ╤Г╨║╨░╨╖╨░╨╜╨╜╨╛╨╝╤Г ╤И╨░╨▒╨╗╨╛╨╜╤Г.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.08]   Discovering: RoboStand.Tests
+[xUnit.net 00:00:00.12]   Discovered:  RoboStand.Tests
+[xUnit.net 00:00:00.14]   Starting:    RoboStand.Tests
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Health_catalog_and_openapi_are_available [5 s]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Reservations_enforce_ownership_conflicts_validation_and_persistence [4 s]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Runs_telemetry_and_device_scope_are_enforced [349 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Registration_authentication_and_roles_are_enforced [166 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Valid_duration_can_start_between_minute_marks [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: -5, expected: False) [1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 60, expected: True) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 0, expected: False) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 1, expected: True) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 30, expected: True) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 61, expected: False) [< 1 ms]
+[xUnit.net 00:00:12.55]   Finished:    RoboStand.Tests
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Adjacent_intervals_do_not_overlap [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.Lab3IntegrationTests.Admin_controls_quota_and_concurrent_requests [559 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.Lab3IntegrationTests.Simulation_requires_confirmation_and_deduplicates_telemetry [640 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.UsageRulesTests.Exact_boundary_and_fractional_minutes_are_checked [2 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.UsageRulesTests.Quota_counts_both_days_and_ignores_cancelled [< 1 ms]
+
+╨в╨╡╤Б╤В╨╛╨▓╤Л╨╣ ╨╖╨░╨┐╤Г╤Б╨║ ╨▓╤Л╨┐╨╛╨╗╨╜╨╡╨╜.
+╨Т╤Б╨╡╨│╨╛ ╤В╨╡╤Б╤В╨╛╨▓: 16
+     ╨Я╤А╨╛╨╣╨┤╨╡╨╜╨╛: 16
+ ╨Ю╨▒╤Й╨╡╨╡ ╨▓╤А╨╡╨╝╤П: 12,9399 ╨б╨╡╨║╤Г╨╜╨┤╤Л
+
+=== Verify formatting ===
+
+HTTP /health/db: OK; current OpenAPI saved.
+
+=== Live Python IoT integration ===
+PASS 01: Missing credentials rejected
+PASS 02: Pending task hidden
+PASS 03: Start without operator confirmation denied
+PASS 04: Confirmed task delivered to assigned stand
+PASS 05: Other stand cannot receive task
+PASS 06: Other stand start denied
+PASS 07: Local interlock required
+PASS 08: Python device executes simulation and acknowledges four measurements
+PASS 09: Second device cannot take assigned run
+PASS 10: Confirmation cannot be reused
+PASS 11: Identical batch replay deduplicated
+PASS 12: Stored statistics: four measurements, mean 23 C
+PASS 13: PostgreSQL stores device identity on each event
+PASS 14: Operator simulation cannot alter device run
+PASS 15: Local limit switch stops simulation
+PASS 16: Revoked device rejected
+LIVE INTEGRATION SUCCESS: 16/16
+VERIFICATION SUCCESS

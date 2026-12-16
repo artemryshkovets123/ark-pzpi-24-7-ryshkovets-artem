@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome true
+left to right direction
+actor "Адміністратор" as admin
+actor "Оператор" as op
+actor "Розробник" as dev
+actor "IoT-клієнт" as client
+rectangle RoboStand {
+  usecase "Реєстрація / відкликання\nпристрою" as reg
+  usecase "Створення запуску" as create
+  usecase "Підтвердження допуску" as confirm
+  usecase "Отримання завдання" as task
+  usecase "Перевірка дозволу\nта локальної зони" as check
+  usecase "Виконання демовправи" as execute
+  usecase "Пакетна телеметрія" as telemetry
+  usecase "Зупинка / завершення" as finish
+  usecase "Перегляд результатів" as result
+}
+admin --> reg
+op --> confirm
+dev --> create
+dev --> result
+client --> task
+client --> execute
+client --> finish
+execute ..> check : <<include>>
+execute ..> telemetry : <<include>>
+@enduml

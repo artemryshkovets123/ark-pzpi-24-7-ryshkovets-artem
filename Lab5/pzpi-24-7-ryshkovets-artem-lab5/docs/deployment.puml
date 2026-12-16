@@ -1,0 +1,21 @@
+@startuml
+skinparam componentStyle rectangle
+node "Windows / localhost" {
+  actor "Розробник / оператор / адміністратор" as U
+  component "Браузер\nHTML/CSS/JS" as W
+  component "Python IoT\nсимулятор" as I
+  component "Локальні тести\n.NET / Python" as T
+  node "Docker Compose: robostand-lab5" {
+    component "API container\nASP.NET Core :8080" as A
+    database "PostgreSQL 17 :5432\nrobostand / robostand_test" as D
+    storage "robostand_lab5_pgdata" as V
+    A --> D : EF Core
+    D --> V : persistent storage
+  }
+  U --> W
+  W --> A : HTTP 127.0.0.1:5086
+  I --> A : HTTP + device credentials
+  T --> A : REST integration
+  T --> D : localhost:54341 / test DB
+}
+@enduml

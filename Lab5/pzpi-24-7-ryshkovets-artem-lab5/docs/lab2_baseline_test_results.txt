@@ -1,0 +1,61 @@
+Лабораторна робота №2 — фактичні результати перевірок
+Дата: 16.12.2026
+
+Середовище
+.NET SDK 10.0.405; ASP.NET Core/.NET runtime 10.0.16.
+EF Core 10.0.16; Npgsql EF Core provider 10.0.0; Swashbuckle 10.3.1.
+PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) у Docker Desktop 4.102.0.
+Основна БД: robostand; окрема тестова БД: robostand_test.
+PostgreSQL Compose відкриває 127.0.0.1:54329; API перевірено на 127.0.0.1:5082
+і тестовий API на 127.0.0.1:5083.
+
+Збірка та стиль
+dotnet build RoboStand.sln -c Release --no-restore -v quiet
+Результат: код 0, 0 попереджень, 0 помилок.
+dotnet format RoboStand.sln --verify-no-changes --no-restore --verbosity minimal
+Результат: код 0, змін не потрібно.
+
+Міграція та БД
+dotnet-ef database update застосував InitialCreate до robostand і robostand_test.
+SQL зі створеної міграції збережено у docs/database_schema.sql.
+Читання основної БД після перевірок: users=0, stands=2,
+обмеження EX_Reservations_Stand_Time=1, записів міграцій=1.
+Читання robostand_test після перевірок: users=34, reservations=33,
+записів міграцій=1. Тестові дані залишено тільки у тестовій БД.
+
+Автоматичні тести
+dotnet test RoboStand.sln -c Release --no-build --logger console;verbosity=minimal
+Результат: код 0, пройдено 12, не пройдено 0, пропущено 0.
+Другий послідовний прогін: код 0, пройдено 12 із 12.
+Перевірено правила 1/30/60/0/61/-5 хв, тривалість від 30-ї секунди,
+суміжність, health/db,
+реєстрацію, успішний і неуспішний вхід, роль Developer,
+відмову в доступі до адміністративного маршруту, власність бронювання,
+запуску й телеметрії, конфліктні та одночасні бронювання,
+скасування, повторне бронювання, збереження в PostgreSQL,
+ключ IoT-пристрою і прив’язку пристрою до стенда.
+
+Зовнішній HTTP-клієнт
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke-test.ps1
+Запущено проти API з БД robostand_test. Результат: код 0.
+server 200 PASS; database 200 PASS; stands 200 PASS;
+registration 201 PASS; wrong password 401 PASS; login 200 PASS;
+profile 200 PASS; developer denied admin 403 PASS; booking 201 PASS;
+conflict 409 PASS; cancel 204 PASS; rebook after cancellation 201 PASS.
+Це перевірочний HTTP-клієнт, а не веб-, Android- чи фізичний IoT-клієнт.
+
+Документація
+GET /health: 200, status=ok; GET /health/db: 200, status=ok.
+GET /swagger/v1/swagger.json: 200; фактична OpenAPI 3.0.4
+збережена в openapi.json. Чотири PlantUML-діаграми згенеровано у SVG.
+
+Проміжні проблеми та виправлення
+Перший тестовий запуск виявив, що рядок підключення та JWT-параметри
+читалися до підміни тестової конфігурації. Після виправлення всі тести
+працюють з robostand_test. П’ять випадково створених цим запуском тестових
+користувачів, п’ять їхніх записів аудиту та п’ять записів квот точково
+видалено з основної БД у транзакції після перевірки кількості; бронювань
+і запусків там не було. Кінцева перевірка основної БД: users=0.
+Повторний запуск тестів виявив залежність від фіксованого часу та стенда;
+сценарії переведено на окремі тестові стенди. Два наступні прогони: 11/11;
+після уточнення часових меж ще два послідовні прогони: 12/12.

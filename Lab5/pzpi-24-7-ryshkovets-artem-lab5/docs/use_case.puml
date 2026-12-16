@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+title RoboStand Lab2 — implemented server use cases
+actor Developer
+actor Operator
+actor Administrator
+actor "IoT device" as Device
+rectangle "RoboStand API" {
+  usecase "Register and log in" as Auth
+  usecase "View own profile" as Profile
+  usecase "View stands and schedule" as Stands
+  usecase "Book and cancel own session" as Booking
+  usecase "View allowed exercises" as Exercises
+  usecase "View own runs and telemetry" as Results
+  usecase "View audit (read-only)" as Audit
+  usecase "Read assigned stand status" as DeviceStatus
+  usecase "Check server and DB health" as Health
+}
+Developer --> Auth
+Developer --> Profile
+Developer --> Stands
+Developer --> Booking
+Developer --> Exercises
+Developer --> Results
+Operator --> Auth
+Operator --> Profile
+Operator --> Stands
+Administrator --> Auth
+Administrator --> Profile
+Administrator --> Audit
+Device --> DeviceStatus
+Developer --> Health
+note right of DeviceStatus
+Device ID + key required.
+The key is hashed in the database.
+No physical start command exists.
+end note
+@enduml

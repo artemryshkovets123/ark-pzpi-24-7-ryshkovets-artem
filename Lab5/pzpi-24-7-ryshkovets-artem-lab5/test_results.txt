@@ -1,0 +1,389 @@
+﻿Lab5 verification: 2026-12-16T02:40:07.6577644+02:00
+
+=== Python unit tests ===
+test_complete (test_client.ClientTests.test_complete) ... ok
+test_confirmation_required (test_client.ClientTests.test_confirmation_required) ... ok
+test_expired_task (test_client.ClientTests.test_expired_task) ... ok
+test_http_remote_rejected (test_client.ClientTests.test_http_remote_rejected) ... ok
+test_limit_switch (test_client.ClientTests.test_limit_switch) ... ok
+test_lost_response_retries_same_ids (test_client.ClientTests.test_lost_response_retries_same_ids) ... ok
+test_revoked_permission (test_client.ClientTests.test_revoked_permission) ... ok
+test_unknown_version (test_client.ClientTests.test_unknown_version) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+System.Management.Automation.RemoteException
+OK
+
+=== SDK ===
+9.0.203 [C:\Program Files\dotnet\sdk]
+10.0.405 [C:\Program Files\dotnet\sdk]
+
+=== Docker compose ===
+ Volume robostand_lab5_pgdata Creating 
+ Network robostand-lab5_default Creating 
+ Volume robostand_lab5_pgdata Created 
+ Network robostand-lab5_default Created 
+ Container robostand-lab5-postgres-1 Creating 
+ Container robostand-lab5-postgres-1 Created 
+ Container robostand-lab5-postgres-1 Starting 
+ Container robostand-lab5-postgres-1 Started 
+ Container robostand-lab5-postgres-1 Waiting 
+ Container robostand-lab5-postgres-1 Healthy 
+
+=== Create isolated test database ===
+CREATE DATABASE
+
+=== Restore ===
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab5\pzpi-24-7-ryshkovets-artem-lab5\RoboStand.Core\RoboStand.Core.csproj (╨╖╨░ 72┬а╨╝╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab5\pzpi-24-7-ryshkovets-artem-lab5\RoboStand.Api\RoboStand.Api.csproj (╨╖╨░ 530┬а╨╝╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab5\pzpi-24-7-ryshkovets-artem-lab5\RoboStand.Tests\RoboStand.Tests.csproj (╨╖╨░ 540┬а╨╝╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab5\pzpi-24-7-ryshkovets-artem-lab5\RoboStand.Infrastructure\RoboStand.Infrastructure.csproj (╨╖╨░ 548┬а╨╝╤Б).
+
+=== Format ===
+
+=== Release build ===
+  RoboStand.Core -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab5\pzpi-24-7-ryshkovets-artem-lab5\RoboStand.Core\bin\Release\net10.0\RoboStand.Core.dll
+  RoboStand.Infrastructure -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab5\pzpi-24-7-ryshkovets-artem-lab5\RoboStand.Infrastructure\bin\Release\net10.0\RoboStand.Infrastructure.dll
+  RoboStand.Api -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab5\pzpi-24-7-ryshkovets-artem-lab5\RoboStand.Api\bin\Release\net10.0\RoboStand.Api.dll
+  RoboStand.Tests -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab5\pzpi-24-7-ryshkovets-artem-lab5\RoboStand.Tests\bin\Release\net10.0\RoboStand.Tests.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:04.07
+
+=== Tests ===
+╨в╨╡╤Б╤В╨╛╨▓╤Л╨╣ ╨╖╨░╨┐╤Г╤Б╨║ ╨┤╨╗╤П C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab5\pzpi-24-7-ryshkovets-artem-lab5\RoboStand.Tests\bin\Release\net10.0\RoboStand.Tests.dll (.NETCoreApp,Version=v10.0)
+╨Ю╨▒╤Й╨╡╨╡ ╨║╨╛╨╗╨╕╤З╨╡╤Б╤В╨▓╨╛ ╤В╨╡╤Б╤В╨╛╨▓╤Л╤Е ╤Д╨░╨╣╨╗╨╛╨▓ (1), ╤Б╨╛╨╛╤В╨▓╨╡╤В╤Б╤В╨▓╤Г╤О╤Й╨╕╤Е ╤Г╨║╨░╨╖╨░╨╜╨╜╨╛╨╝╤Г ╤И╨░╨▒╨╗╨╛╨╜╤Г.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.08]   Discovering: RoboStand.Tests
+[xUnit.net 00:00:00.12]   Discovered:  RoboStand.Tests
+[xUnit.net 00:00:00.14]   Starting:    RoboStand.Tests
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Health_catalog_and_openapi_are_available [5 s]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Reservations_enforce_ownership_conflicts_validation_and_persistence [4 s]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Runs_telemetry_and_device_scope_are_enforced [345 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Registration_authentication_and_roles_are_enforced [170 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.Lab3IntegrationTests.Admin_controls_quota_and_concurrent_requests [580 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.Lab3IntegrationTests.Simulation_requires_confirmation_and_deduplicates_telemetry [663 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.UsageRulesTests.Exact_boundary_and_fractional_minutes_are_checked [2 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.UsageRulesTests.Quota_counts_both_days_and_ignores_cancelled [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Valid_duration_can_start_between_minute_marks [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: -5, expected: False) [1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 60, expected: True) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 0, expected: False) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 1, expected: True) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 30, expected: True) [< 1 ms]
+[xUnit.net 00:00:12.55]   Finished:    RoboStand.Tests
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 61, expected: False) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Adjacent_intervals_do_not_overlap [< 1 ms]
+
+╨в╨╡╤Б╤В╨╛╨▓╤Л╨╣ ╨╖╨░╨┐╤Г╤Б╨║ ╨▓╤Л╨┐╨╛╨╗╨╜╨╡╨╜.
+╨Т╤Б╨╡╨│╨╛ ╤В╨╡╤Б╤В╨╛╨▓: 16
+     ╨Я╤А╨╛╨╣╨┤╨╡╨╜╨╛: 16
+ ╨Ю╨▒╤Й╨╡╨╡ ╨▓╤А╨╡╨╝╤П: 12,9433 ╨б╨╡╨║╤Г╨╜╨┤╤Л
+
+=== Verify formatting ===
+
+=== JavaScript syntax ===
+
+=== Build and deploy API container ===
+ Image robostand-lab5-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 681B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 739B done
+#2 DONE 0.2s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 ...
+
+#4 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#4 DONE 1.2s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 DONE 1.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context:
+#5 transferring context: 155B done
+#5 DONE 0.2s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.2s done
+#7 DONE 0.2s
+
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da 0.2s done
+#8 ...
+
+#6 [internal] load build context
+#6 transferring context: 162.91kB 0.0s done
+#6 DONE 0.6s
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#7 DONE 1.4s
+
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 0B / 18.46MB 0.2s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 1.05MB / 18.46MB 0.5s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 2.10MB / 18.46MB 0.6s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 3.15MB / 18.46MB 0.8s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 4.19MB / 18.46MB 0.9s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 5.24MB / 18.46MB 1.1s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 7.34MB / 18.46MB 1.2s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 8.39MB / 18.46MB 1.4s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 9.44MB / 18.46MB 1.5s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 10.49MB / 18.46MB 1.7s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 11.53MB / 18.46MB 1.8s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 12.58MB / 18.46MB 2.0s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 13.63MB / 18.46MB 2.1s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 14.68MB / 18.46MB 2.3s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 15.73MB / 18.46MB 2.4s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 16.78MB / 18.46MB 2.6s
+#8 sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 18.46MB / 18.46MB 2.7s done
+#8 sha256:0a59df76bd9d953c01cdfb624a6d83a22a1bd2b7f224ac364b1b7ead43c76b8e 538B / 538B 0.1s done
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 0B / 18.60MB 0.2s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 1.05MB / 18.60MB 0.3s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 2.10MB / 18.60MB 0.5s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 3.15MB / 18.60MB 0.8s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 4.19MB / 18.60MB 0.9s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 5.24MB / 18.60MB 1.1s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 6.29MB / 18.60MB 1.2s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 7.34MB / 18.60MB 1.4s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 8.39MB / 18.60MB 1.5s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 9.44MB / 18.60MB 1.7s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 10.49MB / 18.60MB 2.0s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 11.53MB / 18.60MB 2.1s
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 12.58MB / 18.60MB 2.3s
+#8 ...
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#7 sha256:4bc5c7587f36876738c4aa0820b217ef85e53e12e5be10e6a974b23cf921a743 13.13MB / 13.13MB 2.2s done
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 7.34MB / 37.60MB 7.4s
+#7 sha256:834b04f29af446ab98d1dc5699e79358eac04cd823983b31de97d524efc7a065 154B / 154B 0.3s done
+#7 sha256:0980a46de8ae3fee3efe52d49a39c85370b55f73c43c9633a044869a0f8d8c9f 3.62kB / 3.62kB 0.4s done
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 7.34MB / 17.13MB 6.9s
+#7 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 15.73MB / 29.80MB 6.8s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 8.39MB / 17.13MB 7.1s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 9.44MB / 37.60MB 8.1s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 9.44MB / 17.13MB 7.7s
+#7 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 17.83MB / 29.80MB 7.5s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 10.49MB / 17.13MB 8.1s
+#7 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 19.92MB / 29.80MB 8.4s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 11.53MB / 37.60MB 9.2s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 11.53MB / 17.13MB 8.7s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 12.58MB / 17.13MB 9.0s
+#7 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 22.02MB / 29.80MB 9.3s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 13.63MB / 37.60MB 10.1s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 13.63MB / 17.13MB 9.5s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 14.68MB / 17.13MB 10.1s
+#7 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 24.12MB / 29.80MB 10.2s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 15.73MB / 37.60MB 11.1s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 15.73MB / 17.13MB 10.5s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 16.78MB / 17.13MB 10.8s
+#7 sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 17.13MB / 17.13MB 11.0s done
+#7 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 26.21MB / 29.80MB 11.1s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 17.83MB / 37.60MB 11.9s
+#7 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 28.31MB / 29.80MB 11.9s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 19.92MB / 37.60MB 12.9s
+#7 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 29.80MB / 29.80MB 12.3s done
+#7 extracting sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 22.02MB / 37.60MB 13.7s
+#7 extracting sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 1.3s done
+#7 extracting sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 24.12MB / 37.60MB 14.6s
+#7 extracting sha256:3c75df14d6707f9b8c9328866aaf02a81e55bf1d9a648fe363505223620b520c 0.6s done
+#7 extracting sha256:0980a46de8ae3fee3efe52d49a39c85370b55f73c43c9633a044869a0f8d8c9f 0.1s done
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 26.21MB / 37.60MB 15.5s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 28.31MB / 37.60MB 16.2s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 30.41MB / 37.60MB 17.0s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 32.51MB / 37.60MB 17.6s
+#7 ...
+
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 18.60MB / 18.60MB 3.4s done
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 31.46MB / 197.40MB 8.9s
+#8 sha256:eaec768ffbd3f8135f05b0f5b7808563365ffe2609eb0e662c8b34008cad45d5 18.87MB / 24.50MB 6.0s
+#8 ...
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 34.60MB / 37.60MB 18.2s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 36.70MB / 37.60MB 18.6s
+#7 sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 37.60MB / 37.60MB 18.9s done
+#7 DONE 20.4s
+
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 sha256:eaec768ffbd3f8135f05b0f5b7808563365ffe2609eb0e662c8b34008cad45d5 24.50MB / 24.50MB 7.4s
+#8 sha256:eaec768ffbd3f8135f05b0f5b7808563365ffe2609eb0e662c8b34008cad45d5 24.50MB / 24.50MB 7.4s done
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 41.94MB / 197.40MB 11.0s
+#8 ...
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#7 extracting sha256:135e787571b358e0f2b723ff9932814bafeb62f11d59dbfbb129cabb0a94e26d 0.5s done
+#7 extracting sha256:834b04f29af446ab98d1dc5699e79358eac04cd823983b31de97d524efc7a065 0.1s done
+#7 extracting sha256:4bc5c7587f36876738c4aa0820b217ef85e53e12e5be10e6a974b23cf921a743 0.2s done
+#7 DONE 21.3s
+
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 extracting sha256:eaec768ffbd3f8135f05b0f5b7808563365ffe2609eb0e662c8b34008cad45d5
+#8 ...
+
+#9 [stage-1 2/3] WORKDIR /app
+#9 DONE 0.5s
+
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 extracting sha256:eaec768ffbd3f8135f05b0f5b7808563365ffe2609eb0e662c8b34008cad45d5 1.0s done
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 52.43MB / 197.40MB 12.8s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 62.91MB / 197.40MB 14.4s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 73.40MB / 197.40MB 15.8s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 83.89MB / 197.40MB 17.1s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 95.42MB / 197.40MB 18.3s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 105.91MB / 197.40MB 19.7s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 116.39MB / 197.40MB 20.7s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 127.93MB / 197.40MB 21.8s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 138.41MB / 197.40MB 22.8s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 148.90MB / 197.40MB 23.7s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 159.38MB / 197.40MB 24.6s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 170.92MB / 197.40MB 25.7s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 182.45MB / 197.40MB 26.7s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 193.99MB / 197.40MB 27.8s
+#8 sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 197.40MB / 197.40MB 28.2s done
+#8 extracting sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f
+#8 extracting sha256:38eb18bfaf9231361017c2a1a7f8ba8f5c20ff0fe49e5160e63368fcabfc870f 3.0s done
+#8 DONE 41.3s
+
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 extracting sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a
+#8 extracting sha256:0cbfe8fb52ab491fdc8c6bb901dd3311034355263271303778e42c70c62cc68a 0.2s done
+#8 DONE 41.5s
+
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 extracting sha256:0a59df76bd9d953c01cdfb624a6d83a22a1bd2b7f224ac364b1b7ead43c76b8e 0.1s done
+#8 DONE 41.6s
+
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 extracting sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09
+#8 extracting sha256:9246f270f179d6f7f68a9f46b06d2db93c5ce9731cf341b39d38b4f3bb250e09 0.4s done
+#8 DONE 42.0s
+
+#10 [build  2/10] WORKDIR /src
+#10 DONE 0.7s
+
+#11 [build  3/10] COPY RoboStand.Api/RoboStand.Api.csproj RoboStand.Api/
+#11 DONE 0.3s
+
+#12 [build  4/10] COPY RoboStand.Core/RoboStand.Core.csproj RoboStand.Core/
+#12 DONE 0.3s
+
+#13 [build  5/10] COPY RoboStand.Infrastructure/RoboStand.Infrastructure.csproj RoboStand.Infrastructure/
+#13 DONE 0.3s
+
+#14 [build  6/10] RUN dotnet restore RoboStand.Api/RoboStand.Api.csproj
+#14 1.254   Determining projects to restore...
+#14 2.034   Restored /src/RoboStand.Core/RoboStand.Core.csproj (in 82 ms).
+#14 9.292   Restored /src/RoboStand.Api/RoboStand.Api.csproj (in 7.35 sec).
+#14 10.89   Restored /src/RoboStand.Infrastructure/RoboStand.Infrastructure.csproj (in 8.95 sec).
+#14 DONE 11.1s
+
+#15 [build  7/10] COPY RoboStand.Api/ RoboStand.Api/
+#15 DONE 0.4s
+
+#16 [build  8/10] COPY RoboStand.Core/ RoboStand.Core/
+#16 DONE 0.3s
+
+#17 [build  9/10] COPY RoboStand.Infrastructure/ RoboStand.Infrastructure/
+#17 DONE 0.3s
+
+#18 [build 10/10] RUN dotnet publish RoboStand.Api/RoboStand.Api.csproj -c Release -o /out --no-restore /p:UseAppHost=false
+#18 3.100   RoboStand.Core -> /src/RoboStand.Core/bin/Release/net10.0/RoboStand.Core.dll
+#18 3.641   RoboStand.Infrastructure -> /src/RoboStand.Infrastructure/bin/Release/net10.0/RoboStand.Infrastructure.dll
+#18 5.435   RoboStand.Api -> /src/RoboStand.Api/bin/Release/net10.0/RoboStand.Api.dll
+#18 5.579   RoboStand.Api -> /out/
+#18 DONE 5.8s
+
+#19 [stage-1 3/3] COPY --from=build /out .
+#19 DONE 0.3s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 1.1s done
+#20 exporting manifest sha256:55e1252120016167d7ab856d620c76f2d8b45261f4c3a2dfb0571b29396f3d2e 0.1s done
+#20 exporting config sha256:d50eda98e48f0a90beac39b36eb7b7eb654dd39090c0980ed411e23493dd7084 0.1s done
+#20 exporting attestation manifest sha256:05e1e04f6dee786dca2116b1bfa29a854b19212edb4b36b5ef399f8b6acea1fc
+#20 exporting attestation manifest sha256:05e1e04f6dee786dca2116b1bfa29a854b19212edb4b36b5ef399f8b6acea1fc 0.1s done
+#20 exporting manifest list sha256:176006befa514213e2745b9f8d68b082834780e632bbd5e80ff5c9cda27d5f9c 0.1s done
+#20 naming to docker.io/library/robostand-lab5-api:latest 0.0s done
+#20 unpacking to docker.io/library/robostand-lab5-api:latest
+#20 unpacking to docker.io/library/robostand-lab5-api:latest 0.2s done
+#20 DONE 1.9s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image robostand-lab5-api Built 
+ Container robostand-lab5-postgres-1 Running 
+ Container robostand-lab5-api-1 Creating 
+ Container robostand-lab5-api-1 Created 
+ Container robostand-lab5-postgres-1 Waiting 
+ Container robostand-lab5-postgres-1 Healthy 
+ Container robostand-lab5-api-1 Starting 
+ Container robostand-lab5-api-1 Started 
+
+HTTP /health/db: OK; current OpenAPI saved.
+
+=== Live Python IoT integration ===
+PASS 01: Missing credentials rejected
+PASS 02: Pending task hidden
+PASS 03: Start without operator confirmation denied
+PASS 04: Confirmed task delivered to assigned stand
+PASS 05: Other stand cannot receive task
+PASS 06: Other stand start denied
+PASS 07: Local interlock required
+PASS 08: Python device executes simulation and acknowledges four measurements
+PASS 09: Second device cannot take assigned run
+PASS 10: Confirmation cannot be reused
+PASS 11: Identical batch replay deduplicated
+PASS 12: Stored statistics: four measurements, mean 23 C
+PASS 13: PostgreSQL stores device identity on each event
+PASS 14: Operator simulation cannot alter device run
+PASS 15: Local limit switch stops simulation
+PASS 16: Revoked device rejected
+LIVE INTEGRATION SUCCESS: 16/16
+
+=== Deployment, backup restore and load checks ===
+PASS 01: Web page served by deployed API container
+PASS 02: app.js served and matches source
+PASS 03: style.css served and matches source
+PASS 04: Database health
+PASS 05: Login and own profile
+PASS 06: Developer cannot administer
+PASS 07: Administrator quota update
+PASS 08: Stand catalog
+PASS 09: Reservation created
+PASS 10: Conflicting reservation rejected
+PASS 11: Other user cannot read reservation
+PASS 12: Daily quota enforced
+PASS 13: Own reservation listed
+PASS 14: Exercise catalog
+PASS 15: Reservation cancellation
+DEPLOYMENT FUNCTIONAL SUCCESS: 15/15
+BACKUP RESTORE SUCCESS: 26908 bytes; counts {"Users": 6, "Stands": 7, "Reservations": 3, "TelemetryEvents": 4, "ExerciseRuns": 2, "IoTDevices": 4}; marker verified
+LOAD: 100 simultaneous clients, one request each; endpoints stands/exercises
+LOAD: success=100/100; p95_ms=103.12
+SC-4: MET for measured workload
+
+=== Compose services ===
+NAME                        IMAGE                COMMAND                  SERVICE    CREATED          STATUS                   PORTS
+robostand-lab5-api-1        robostand-lab5-api   "dotnet RoboStand.ApтАж"   api        14 seconds ago   Up 13 seconds            127.0.0.1:5086->8080/tcp
+robostand-lab5-postgres-1   postgres:17          "docker-entrypoint.sтАж"   postgres   2 minutes ago    Up 2 minutes (healthy)   127.0.0.1:54341->5432/tcp
+VERIFICATION SUCCESS

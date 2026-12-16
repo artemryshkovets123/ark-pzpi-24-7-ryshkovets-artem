@@ -1,0 +1,28 @@
+@startuml
+start
+:Прийняти POST /api/reservations;
+if (UTC, майбутнє, 1–60 хв?) then (так)
+  :Відкрити транзакцію;
+  :pg_advisory_xact_lock;
+  :Прочитати квоту та активні бронювання;
+  :Поділити інтервал за UTC-добами;
+  if (Квота не перевищена?) then (так)
+    if (Стенд активний?) then (так)
+      :INSERT бронювання та аудит;
+      if (GiST допускає інтервал?) then (так)
+        :COMMIT;
+        :201 Created;
+      else (ні)
+        :ROLLBACK; :409 Conflict;
+      endif
+    else (ні)
+      :ROLLBACK; :404 Not Found;
+    endif
+  else (ні)
+    :ROLLBACK; :409 Conflict;
+  endif
+else (ні)
+  :400 Bad Request;
+endif
+stop
+@enduml
