@@ -1,0 +1,27 @@
+@startuml
+actor Developer
+actor Operator
+participant "RoboStand API" as API
+database PostgreSQL as DB
+Developer -> API: POST /api/runs
+API -> DB: транзакція, блокування, перевірка сеансу
+DB --> API: чинне бронювання / дозволена версія
+API -> DB: Pending + аудит
+API --> Developer: 201, runId
+Operator -> API: POST confirm (zoneClear=true)
+API -> DB: одноразове підтвердження, Confirmed
+API --> Operator: 200, expiry
+Operator -> API: POST simulate-start
+API -> DB: перевірка дозволу, використання підтвердження
+API -> DB: Running + аудит
+API --> Operator: 200, simulation
+Operator -> API: POST simulate-telemetry
+API -> DB: перевірка ID і sequence, пакетний запис
+API --> Operator: accepted / duplicates
+Operator -> API: POST simulate-finish
+API -> DB: Completed/Failed/Cancelled, результат
+Developer -> API: GET /api/runs/{id}/statistics
+API -> DB: агрегати за метрикою та одиницею
+API --> Developer: count, mean, min, max, duration
+note over API,DB: Фізичні команди відсутні.\nНечинний дозвіл відхиляється.
+@enduml

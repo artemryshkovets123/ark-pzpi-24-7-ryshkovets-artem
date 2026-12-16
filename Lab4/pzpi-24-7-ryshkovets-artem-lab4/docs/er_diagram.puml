@@ -1,0 +1,34 @@
+@startuml
+title RoboStand Lab2 — entity relationships
+hide circle
+entity Roles
+entity Users
+entity Stands
+entity Reservations
+entity Exercises
+entity ExerciseVersions
+entity ExerciseRuns
+entity LocalConfirmations
+entity IoTDevices
+entity TelemetryEvents
+entity AuditEvents
+entity QuotaSettings
+Roles ||--o{ Users : role
+Users ||--o{ Reservations : books
+Stands ||--o{ Reservations : has
+Exercises ||--o{ ExerciseVersions : versions
+Reservations ||--o{ ExerciseRuns : runs
+ExerciseVersions ||--o{ ExerciseRuns : selected
+ExerciseRuns ||--o{ LocalConfirmations : confirms
+Users ||--o{ LocalConfirmations : operator
+Stands ||--o{ IoTDevices : assigned
+ExerciseRuns ||--o{ TelemetryEvents : measurements
+Stands ||--o{ TelemetryEvents : source
+IoTDevices |o--o{ TelemetryEvents : optional source
+Users |o--o{ AuditEvents : optional actor
+Users ||--o| QuotaSettings : quota
+note bottom of Reservations
+Active reservations for one stand cannot overlap.
+The PostgreSQL exclusion constraint uses [start, end).
+end note
+@enduml

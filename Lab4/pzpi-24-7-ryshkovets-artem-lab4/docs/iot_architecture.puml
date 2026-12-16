@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome true
+skinparam componentStyle rectangle
+actor "Оператор" as op
+actor "Розробник" as dev
+node "Локальний ПК / цільовий Raspberry Pi" {
+  component "Python Controller" as client
+  component "SimulatedSensors\nумовна зона, кінцевик" as sensors
+  component "Черга до 100 подій" as queue
+  file "pause.flag" as pause
+  client --> sensors : читання / stop
+  client --> queue : пакет, повтор ID
+  client --> pause : локальна пауза
+}
+node "Сервер RoboStand" {
+  component "IoT REST API" as api
+  component "Бізнес-правила\nдопуск, стани, ідемпотентність" as rules
+  database "PostgreSQL 17" as db
+  api --> rules
+  rules --> db
+}
+op --> api : підтвердження через API (JWT)
+dev --> api : бронювання, результати (JWT)
+client --> api : HTTPS / локальний HTTP\nX-Device-Id + X-Device-Key
+note bottom of sensors
+  Лише симуляція, без GPIO,
+  приводів і фізичної камери.
+end note
+@enduml

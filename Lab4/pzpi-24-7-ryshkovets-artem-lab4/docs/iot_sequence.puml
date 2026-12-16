@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome true
+actor "Оператор" as Operator
+participant "Python Controller" as Client
+participant "SimulatedSensors" as Sensor
+participant "RoboStand API" as API
+database PostgreSQL as DB
+Operator -> API : POST /operator/runs/id/confirm
+API -> DB : Зберегти одноразове підтвердження
+Client -> API : GET /iot/tasks
+API -> DB : Перевірити ключ, стенд, допуск
+API --> Client : Завдання + EndUtc
+Client -> Sensor : zone_clear()
+Client -> API : POST /iot/runs/id/start
+API -> DB : Транзакція: використати підтвердження,\nпризначити пристрій, Running
+loop Виміри
+  Client -> API : GET /permission
+  API --> Client : allowed
+  Client -> Sensor : sample()
+  Client -> API : POST /telemetry (пакет)
+  API -> DB : Перевірка ID, запис без дублікатів
+  API --> Client : accepted, duplicates
+end
+Client -> Sensor : stop()
+Client -> API : POST /finish
+API -> DB : Термінальний стан
+API --> Client : Completed / Cancelled / Failed
+@enduml

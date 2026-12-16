@@ -1,0 +1,114 @@
+@startuml
+title RoboStand Lab2 — PostgreSQL 17 physical schema
+hide circle
+entity "Roles" as Roles {
+  * Name : varchar(32) <<PK>>
+}
+entity "Users" as Users {
+  * Id : uuid <<PK>>
+  * Email : varchar(320) <<UQ>>
+  * PasswordHash : varchar(512)
+  * RoleName : varchar(32) <<FK>>
+  * CreatedAtUtc : timestamptz
+}
+entity "Stands" as Stands {
+  * Id : uuid <<PK>>
+  * Name : varchar(120)
+  * IsActive : boolean
+}
+entity "Reservations" as Reservations {
+  * Id : uuid <<PK>>
+  * UserId : uuid <<FK>>
+  * StandId : uuid <<FK>>
+  * StartUtc : timestamptz
+  * EndUtc : timestamptz
+  * Status : varchar(16)
+  * CreatedAtUtc : timestamptz
+}
+entity "Exercises" as Exercises {
+  * Id : uuid <<PK>>
+  * Name : varchar(120)
+  * IsAllowed : boolean
+}
+entity "ExerciseVersions" as ExerciseVersions {
+  * Id : uuid <<PK>>
+  * ExerciseId : uuid <<FK>>
+  * Version : varchar(32)
+  * ParameterSchemaJson : jsonb
+}
+entity "ExerciseRuns" as ExerciseRuns {
+  * Id : uuid <<PK>>
+  * ReservationId : uuid <<FK>>
+  * ExerciseVersionId : uuid <<FK>>
+  * Status : varchar(32)
+  * ParametersJson : jsonb
+  ResultJson : jsonb NULL
+  * CreatedAtUtc : timestamptz
+  EndedAtUtc : timestamptz NULL
+}
+entity "LocalConfirmations" as LocalConfirmations {
+  * Id : uuid <<PK>>
+  * ExerciseRunId : uuid <<FK>>
+  * OperatorUserId : uuid <<FK>>
+  * ConfirmedAtUtc : timestamptz
+  * ExpiresAtUtc : timestamptz
+  UsedAtUtc : timestamptz NULL
+}
+entity "IoTDevices" as IoTDevices {
+  * Id : uuid <<PK>>
+  * StandId : uuid <<FK>>
+  * Name : varchar(120)
+  * KeyHash : varchar(64)
+  * IsActive : boolean
+  * CreatedAtUtc : timestamptz
+}
+entity "TelemetryEvents" as TelemetryEvents {
+  * Id : uuid <<PK>>
+  * ExerciseRunId : uuid <<FK>>
+  * StandId : uuid <<FK>>
+  IoTDeviceId : uuid NULL <<FK>>
+  * SequenceNumber : bigint
+  * CapturedAtUtc : timestamptz
+  * Metric : varchar(80)
+  * Value : numeric(18,4)
+  * Unit : varchar(24)
+}
+entity "AuditEvents" as AuditEvents {
+  * Id : uuid <<PK>>
+  UserId : uuid NULL <<FK>>
+  * Action : varchar(80)
+  * EntityType : varchar(80)
+  EntityId : uuid NULL
+  * AtUtc : timestamptz
+  DetailsJson : jsonb NULL
+}
+entity "QuotaSettings" as QuotaSettings {
+  * UserId : uuid <<PK, FK>>
+  * DailyMinutes : integer
+}
+Roles ||--o{ Users
+Users ||--o{ Reservations
+Stands ||--o{ Reservations
+Exercises ||--o{ ExerciseVersions
+Reservations ||--o{ ExerciseRuns
+ExerciseVersions ||--o{ ExerciseRuns
+ExerciseRuns ||--o{ LocalConfirmations
+Users ||--o{ LocalConfirmations
+Stands ||--o{ IoTDevices
+ExerciseRuns ||--o{ TelemetryEvents
+Stands ||--o{ TelemetryEvents
+IoTDevices |o--o{ TelemetryEvents
+Users |o--o{ AuditEvents
+Users ||--o| QuotaSettings
+note bottom of Reservations
+CHECK: duration 1–60 min; status Active/Cancelled.
+GiST EXCLUDE: StandId equality and tstzrange(StartUtc, EndUtc, '[)') overlap,
+filtered to Active. btree_gist extension. Adjacent intervals are allowed.
+end note
+note bottom of TelemetryEvents
+UNIQUE (ExerciseRunId, SequenceNumber).
+end note
+note bottom of ExerciseVersions
+UNIQUE (ExerciseId, Version).
+end note
+@enduml
