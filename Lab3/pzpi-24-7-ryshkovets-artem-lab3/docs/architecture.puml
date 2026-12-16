@@ -1,0 +1,24 @@
+@startuml
+title RoboStand Lab2 — server architecture
+skinparam componentStyle rectangle
+actor "Developer / Operator / Administrator" as Person
+actor "HTTP test client" as Client
+component "RoboStand.Api\nREST, JWT, DTO, Swagger" as Api
+component "RoboStand.Core\nentities, IClock, booking rules" as Core
+component "RoboStand.Infrastructure\nEF Core, migrations, seed" as Infra
+database "PostgreSQL 17\nDocker volume robostand_pgdata" as Db
+component "RoboStand.Tests\nxUnit + HTTP integration" as Tests
+Person --> Api : HTTPS in deployment
+Client --> Api : HTTP on localhost in Lab2
+Api --> Core
+Api --> Infra
+Infra --> Core
+Infra --> Db : Npgsql
+Tests --> Api : WebApplicationFactory
+Tests --> Db : robostand_test only
+note right of Api
+No endpoint starts physical equipment.
+IoT status uses a separate device key
+scoped to one stand.
+end note
+@enduml

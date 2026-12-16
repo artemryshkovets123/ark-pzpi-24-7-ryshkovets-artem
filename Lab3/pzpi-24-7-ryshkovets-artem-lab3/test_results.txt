@@ -1,0 +1,76 @@
+﻿Lab3 verification: 2026-12-16T02:02:04.7102217+02:00
+
+=== SDK ===
+9.0.203 [C:\Program Files\dotnet\sdk]
+10.0.405 [C:\Program Files\dotnet\sdk]
+
+=== Docker compose ===
+ Volume robostand_lab3_pgdata Creating 
+ Network robostand-lab3_default Creating 
+ Volume robostand_lab3_pgdata Created 
+ Network robostand-lab3_default Created 
+ Container robostand-lab3-postgres-1 Creating 
+ Container robostand-lab3-postgres-1 Created 
+ Container robostand-lab3-postgres-1 Starting 
+ Container robostand-lab3-postgres-1 Started 
+ Container robostand-lab3-postgres-1 Waiting 
+ Container robostand-lab3-postgres-1 Healthy 
+
+=== Create isolated test database ===
+CREATE DATABASE
+
+=== Restore ===
+  ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab3\pzpi-24-7-ryshkovets-artem-lab3\RoboStand.Core\RoboStand.Core.csproj (╨╖╨░ 74┬а╨╝╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab3\pzpi-24-7-ryshkovets-artem-lab3\RoboStand.Api\RoboStand.Api.csproj (╨╖╨░ 504┬а╨╝╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab3\pzpi-24-7-ryshkovets-artem-lab3\RoboStand.Tests\RoboStand.Tests.csproj (╨╖╨░ 515┬а╨╝╤Б).
+  ╨Т╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜ C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab3\pzpi-24-7-ryshkovets-artem-lab3\RoboStand.Infrastructure\RoboStand.Infrastructure.csproj (╨╖╨░ 522┬а╨╝╤Б).
+
+=== Format ===
+
+=== Release build ===
+  RoboStand.Core -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab3\pzpi-24-7-ryshkovets-artem-lab3\RoboStand.Core\bin\Release\net10.0\RoboStand.Core.dll
+  RoboStand.Infrastructure -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab3\pzpi-24-7-ryshkovets-artem-lab3\RoboStand.Infrastructure\bin\Release\net10.0\RoboStand.Infrastructure.dll
+  RoboStand.Api -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab3\pzpi-24-7-ryshkovets-artem-lab3\RoboStand.Api\bin\Release\net10.0\RoboStand.Api.dll
+  RoboStand.Tests -> C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab3\pzpi-24-7-ryshkovets-artem-lab3\RoboStand.Tests\bin\Release\net10.0\RoboStand.Tests.dll
+
+╨б╨▒╨╛╤А╨║╨░ ╤Г╤Б╨┐╨╡╤И╨╜╨╛ ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░.
+    ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+    ╨Ю╤И╨╕╨▒╨╛╨║: 0
+
+╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:04.69
+
+=== Tests ===
+╨в╨╡╤Б╤В╨╛╨▓╤Л╨╣ ╨╖╨░╨┐╤Г╤Б╨║ ╨┤╨╗╤П C:\Users\Admin\Desktop\CodeRefactoring\ark-pzpi-24-7-ryshkovets-artem\Lab3\pzpi-24-7-ryshkovets-artem-lab3\RoboStand.Tests\bin\Release\net10.0\RoboStand.Tests.dll (.NETCoreApp,Version=v10.0)
+╨Ю╨▒╤Й╨╡╨╡ ╨║╨╛╨╗╨╕╤З╨╡╤Б╤В╨▓╨╛ ╤В╨╡╤Б╤В╨╛╨▓╤Л╤Е ╤Д╨░╨╣╨╗╨╛╨▓ (1), ╤Б╨╛╨╛╤В╨▓╨╡╤В╤Б╤В╨▓╤Г╤О╤Й╨╕╤Е ╤Г╨║╨░╨╖╨░╨╜╨╜╨╛╨╝╤Г ╤И╨░╨▒╨╗╨╛╨╜╤Г.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.08]   Discovering: RoboStand.Tests
+[xUnit.net 00:00:00.12]   Discovered:  RoboStand.Tests
+[xUnit.net 00:00:00.14]   Starting:    RoboStand.Tests
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.Lab3IntegrationTests.Admin_controls_quota_and_concurrent_requests [10 s]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.Lab3IntegrationTests.Simulation_requires_confirmation_and_deduplicates_telemetry [745 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.UsageRulesTests.Exact_boundary_and_fractional_minutes_are_checked [2 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.UsageRulesTests.Quota_counts_both_days_and_ignores_cancelled [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Health_catalog_and_openapi_are_available [327 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Reservations_enforce_ownership_conflicts_validation_and_persistence [353 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Runs_telemetry_and_device_scope_are_enforced [295 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.ApiIntegrationTests.Registration_authentication_and_roles_are_enforced [164 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Valid_duration_can_start_between_minute_marks [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: -5, expected: False) [1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 60, expected: True) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 0, expected: False) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 1, expected: True) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 30, expected: True) [< 1 ms]
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Interval_duration_is_checked(minutes: 61, expected: False) [< 1 ms]
+[xUnit.net 00:00:12.40]   Finished:    RoboStand.Tests
+  ╨Я╤А╨╛╨╣╨┤╨╡╨╜ RoboStand.Tests.BookingRulesTests.Adjacent_intervals_do_not_overlap [< 1 ms]
+
+╨в╨╡╤Б╤В╨╛╨▓╤Л╨╣ ╨╖╨░╨┐╤Г╤Б╨║ ╨▓╤Л╨┐╨╛╨╗╨╜╨╡╨╜.
+╨Т╤Б╨╡╨│╨╛ ╤В╨╡╤Б╤В╨╛╨▓: 16
+     ╨Я╤А╨╛╨╣╨┤╨╡╨╜╨╛: 16
+ ╨Ю╨▒╤Й╨╡╨╡ ╨▓╤А╨╡╨╝╤П: 12,7983 ╨б╨╡╨║╤Г╨╜╨┤╤Л
+
+=== Verify formatting ===
+
+HTTP /health/db: OK; current OpenAPI saved.
+VERIFICATION SUCCESS
